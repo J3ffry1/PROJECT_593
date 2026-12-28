@@ -22,7 +22,7 @@ En **Arsenal** puedes elegir Cóndor, Colibrí, Volcán, Trueno, Marea, Lince, Q
 
 ## Estado de las pruebas
 
-APK de desarrollo ARM64, Android 8.0 o superior. Ambos modos se iniciaron en dos emuladores con un enlace UDP local de prueba. El editor comprobó ocho conexiones. Queda pendiente la validación por WiFi directa entre teléfonos físicos.
+APK de desarrollo ARM64, Android 8.0 o superior. En 0.2.0 se comprobaron [la sensibilidad y el arsenal](Pruebas/Android/0.2.0) en Android. La prueba de dos emuladores con enlace UDP local corresponde a 0.1.0. Falta repetirla con red v3. El editor comprobó ocho conexiones. Queda pendiente la validación por WiFi directa entre teléfonos físicos.
 
 ## Desarrollo
 

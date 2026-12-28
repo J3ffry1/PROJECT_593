@@ -11,3 +11,4 @@
 - Ambos AVD informaron 10.0.2.16 incluso con WiFi virtual compartida. La búsqueda no encontró la otra sala. Prueba por IPv4 a través de un enlace UDP temporal en loopback, externo al juego. Falta validar WiFi directa y descubrimiento en teléfonos.
 - Título y encuadre del arma corregidos y comprobados en la última APK. Quedan detalles de agarre y ajuste de ropa.
 - La sensibilidad fija era insuficiente. Se parametrizó el giro y se conserva la función original de cada dedo durante todo el gesto. No mezclar clientes con la versión anterior de tres armas.
+- En 0.2.0 el segundo AVD mostró avisos de System UI y Digital Wellbeing y luego no respondió. Sin confirmación de partida de dos AVD para red v3. No extrapolar la prueba de 0.1.0. Las cuatro suites de editor sí pasaron.
