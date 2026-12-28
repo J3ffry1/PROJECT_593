@@ -1,16 +1,25 @@
-# Android
-Unity 6000.7.1f1 con SDK 34/36/37.0, build-tools 36.0.0, NDK r27c y OpenJDK 17.0.21.1 integrados. Entrada Arranque593.Ejecutar. Destino Unity593/Builds/Android.
-Desde la raíz en PowerShell, con el proyecto cerrado
-```powershell
-$editor='C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe'
-$project=(Resolve-Path .\Unity593).Path
-Start-Process -FilePath $editor -WindowStyle Hidden -ArgumentList "-batchmode -quit -projectPath `"$project`" -buildTarget Android -executeMethod Arranque593.Ejecutar -logFile `"$project\android.log`"" -Wait
-```
-API 26 a 36, IL2CPP ARM64, ec.j3ffry.project593, horizontal, Input Manager clásico. Git ignora Builds y cachés.
-Preferir .\Compilar.ps1 desde la raíz para evitar rutas largas. Registra Unity593/android-*.log y espera al editor.
-Arranque593.Ejecutar valida recursos y escena, ejecuta Partida593.VerificarLAN y compila si supera sus aserciones. Buscar PRUEBA 593 OK en el registro.
-Primera APK base conservada en Unity593/Builds/Android/Project593-20261227-202935.apk. No compatible en red con la segunda versión.
+# Compilar para Android
 
-El segundo lote confirmó el acceso corto P:/Unity593. Tres comprobaciones PRUEBA 593 OK en android-20261227-204056.log.
-Versión actual en Unity593/Builds/Android/Project593-20261227-204214.apk (35 349 335 bytes). Unity terminó con código 0, apksigner verificó v2 y aapt confirmó API mínima 26, objetivo 36, ec.j3ffry.project593, ARM64 y permiso INTERNET. Es una APK de desarrollo con firma de depuración.
-SHA-256 4401DB4F69CD63D4F9C7688715096ED9FEA9974C4B4A5A1EA5A3B6E32A8983E3
+Última APK verificada — Unity593/Builds/Android/Project593-20261227-205824.apk
+44 846 295 bytes. SHA-256 74428EBF50EED7E57E42C2D63E1AB685AB026E55A4851972BF333B88581321B8
+Firma de depuración válida v2. Unity devolvió 0 en Unity593/android-20261227-205803.log. Build de desarrollo para pruebas, fuera de Git. Conservar APK anteriores, en especial la base 202935, incompatible en red con la actual.
+
+## Entorno
+Unity 6000.7.1f1 y URP 17.7.0. Android Build Support del editor con SDK 34/36/37.0, build-tools 36.0.0, NDK r27c, OpenJDK 17.0.21.1 y Gradle 9.3.1. IL2CPP ARM64, minSdk 26, targetSdk 36, horizontal, Input Manager clásico, ec.j3ffry.project593. Permiso INTERNET para los sockets LAN.
+
+## Ejecución local
+Desde la raíz Git en PowerShell y sin otro editor usando Unity593
+~~~powershell
+.\Compilar.ps1
+~~~
+El script usa una letra libre temporal para evitar MAX_PATH y la libera al salir. Llama a Unity con -batchmode -quit -projectPath <unidad>\Unity593 -buildTarget Android -executeMethod Arranque593.Ejecutar -logFile <registro>. Verifica modelos, abre la escena, ejecuta las pruebas y genera una APK fechada. Revisar PRUEBA 593 OK, Build Finished y APK generada en Unity593/android-*.log. No reutilizar las rutas P: del registro una vez liberada la unidad.
+
+## Comprobación de la APK
+~~~powershell
+$a='C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Data\PlaybackEngines\AndroidPlayer'
+$env:JAVA_HOME="$a\OpenJDK"
+$apk=(Get-ChildItem .\Unity593\Builds\Android\*.apk | Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName
+& "$a\SDK\build-tools\36.0.0\apksigner.bat" verify --verbose $apk
+& "$a\SDK\build-tools\36.0.0\aapt.exe" dump badging $apk
+& "$a\SDK\platform-tools\adb.exe" devices
+~~~

@@ -7,3 +7,6 @@
 - El primer arranque de la APK base en el AVD 36.1 presentó “System UI isn't responding” y cierre de la actividad bajo carga. Al reintentar abrió correctamente. El emulador comparte recursos con Unity.
 
 - V2 mostraba el título muy junto y cortaba armas largas. Corregido en Menu593 con vista giratoria independiente. La configuración AVD inicial aislaba los dos emuladores, una red por dispositivo.
+- El primer arranque de los AVD bajo carga mostró avisos de System UI y system. Tras esperar se pudo jugar. No hay mediciones válidas de rendimiento en hardware físico.
+- Ambos AVD informaron 10.0.2.16 incluso con WiFi virtual compartida. La búsqueda no encontró la otra sala. Prueba por IPv4 a través de un enlace UDP temporal en loopback, externo al juego. Falta validar WiFi directa y descubrimiento en teléfonos.
+- Título y encuadre del arma corregidos y comprobados en la última APK. Quedan detalles de agarre y ajuste de ropa.

@@ -13,7 +13,4 @@ Shooter 3D gratuito optimizado para Android, WiFi local de 2 a 8 humanos, sin bo
 - Pruebas del editor superadas en android-20261227-204056.log. Ocho suelos, conexiones UDP en loopback hasta ocho y rechazo de la novena, atuendos, armas, equipos, cadencia, daño, reaparición, fin y revancha, materiales y 180 selecciones de vestuario.
 - La APK base Project593-20261227-202935.apk abrió en el emulador 36.1 tras reintentar. Verificados menú, mapa, vestidor y sala en espera con IP. Es incompatible con red v2.
 
-## Punto de reanudación
-Versión actual en Unity593/Builds/Android/Project593-20261227-204214.apk (35 349 335 bytes). Unity terminó con código 0, apksigner verificó v2 y aapt confirmó API mínima 26, objetivo 36, ec.j3ffry.project593, ARM64 y permiso INTERNET. Es una APK de desarrollo con firma de depuración. Sigue probar dos AVD y después dispositivos físicos.
 
-Tras la instalación v2 se corrigieron encuadre, título y ajuste de brazos. Nuevo batch android-20261227-205803.log. Repetir LAN mediante -wifi-server-port y -wifi-client-port 30593 en el emulador. El juego usa UDP 29593.
