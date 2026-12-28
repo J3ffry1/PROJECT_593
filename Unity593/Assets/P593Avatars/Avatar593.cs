@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEngine;
 
 // La raíz queda a la altura de los pies. Girar la raíz para orientar al jugador.
+[Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 public class Avatar593 : MonoBehaviour {
  public static readonly string[] Nombres={"Jeffry","Chepo","Enano","Dereck","Jaden","Geraldine"};
  public static readonly string[] Slots={"Hair","Top","Pants","Shoes","Extra"};
@@ -12,6 +13,7 @@ public class Avatar593 : MonoBehaviour {
  readonly Dictionary<string,SkinnedMeshRenderer> ropa=new Dictionary<string,SkinnedMeshRenderer>();
  readonly List<Transform> articulaciones=new List<Transform>();
  readonly List<Quaternion> reposo=new List<Quaternion>();
+ public Transform Arma;
  GameObject modelo;
  public int Indice {get;private set;}
  public int[] Piezas {get;private set;}
@@ -59,6 +61,7 @@ public class Avatar593 : MonoBehaviour {
   modelo=Instantiate(original,transform,false);
   foreach(var anim in modelo.GetComponentsInChildren<Animator>())anim.enabled=false;
   foreach(var t in modelo.GetComponentsInChildren<Transform>(true))huesos[t.name]=t;
+  foreach(string key in antebrazos)if(huesos.TryGetValue(key,out var t))baseArm[key]=t.localRotation;
   // Comprobar el eje frontal importado a partir del desplazamiento de la rodilla.
   if(huesos.TryGetValue("LowerLegL",out var rodilla)&&huesos.TryGetValue("FootL",out var pie)&&
      Vector3.Dot(rodilla.position-pie.position,transform.forward)<0)modelo.transform.Rotate(0,180,0,Space.World);
@@ -109,6 +112,22 @@ public class Avatar593 : MonoBehaviour {
   for(int i=4;i>=0;i--){int valor=codigo%6;codigo/=6;if(valor!=Piezas[i])Cambiar(i,valor);}
  }
  void OnEnable(){anterior=transform.position;}
+ // Dos segmentos articulados. Recalcula desde la pose de reposo para evitar deriva.
+ void Apuntar(string lado,Vector3 agarre){
+  if(!huesos.TryGetValue("UpperArm"+lado,out var hombro)||
+     !huesos.TryGetValue("LowerArm"+lado,out var codo)||
+     !huesos.TryGetValue("Hand"+lado,out var mano))return;
+  var destino=Arma.TransformPoint(agarre);
+  var hacia=destino-hombro.position;
+  var eje=hacia.normalized;
+  float a=Vector3.Distance(hombro.position,codo.position),b=Vector3.Distance(codo.position,mano.position);
+  float d=Mathf.Clamp(hacia.magnitude,.02f,a+b);
+  float x=(a*a-b*b+d*d)/(2*d);
+  var abajo=Vector3.ProjectOnPlane(-transform.up,eje).normalized;
+  var brazo=eje*x+abajo*Mathf.Sqrt(Mathf.Max(0,a*a-x*x));
+  hombro.rotation=Quaternion.FromToRotation(codo.position-hombro.position,brazo)*hombro.rotation;
+  codo.rotation=Quaternion.FromToRotation(mano.position-codo.position,destino-codo.position)*codo.rotation;
+ }
  void LateUpdate(){
   var delta=transform.position-anterior;anterior=transform.position;delta.y=0;
   amplitud=Mathf.MoveTowards(amplitud,delta.sqrMagnitude>.00001f?1:0,Time.deltaTime*5);
@@ -121,5 +140,15 @@ public class Avatar593 : MonoBehaviour {
    var eje=t.parent.InverseTransformDirection(transform.right);
    t.localRotation=Quaternion.AngleAxis(grados*amplitud,eje)*reposo[j];
   }
+  float ritmo=Mathf.Sin(Time.time*2.6f)*.005f;
+  modelo.transform.localPosition=new Vector3(0,ritmo+Mathf.Abs(onda)*amplitud*.024f,0);
+  if(Arma){
+   Arma.localPosition=new Vector3(.085f,1.28f+ritmo+Mathf.Abs(onda)*amplitud*.019f,.385f);
+   foreach(string key in antebrazos)if(huesos.TryGetValue(key,out var t)&&baseArm.TryGetValue(key,out var q))t.localRotation=q;
+   Apuntar("R",new Vector3(0,-.082f,-.113f));
+   Apuntar("L",new Vector3(0,-.058f,.092f));
+  }
  }
+ readonly string[] antebrazos={"LowerArmL","LowerArmR"};
+ readonly Dictionary<string,Quaternion> baseArm=new Dictionary<string,Quaternion>();
 }

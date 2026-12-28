@@ -4,5 +4,9 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Project593/LaCuadra.unity
+    guid: 5ffc0d17c988e47418480c0589a95d5f
   m_configObjects: {}
+

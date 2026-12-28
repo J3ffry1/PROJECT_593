@@ -2,3 +2,4 @@
 - ADB sin dispositivos. Pruebas físicas pendientes.
 - run1.log muestra DirectoryNotFoundException al importar shaders de URP con rutas largas. Compilar.ps1 crea una unidad corta temporal y la libera al salir. Pendiente validar el segundo batch.
 - UAL0010 y UAL0013 en la paleta estática de Avatar593.
+- Corregidos avisos UAL de caché de materiales. Activado preBakeTriangleCollisionMesh en Cuadra.fbx.meta.
