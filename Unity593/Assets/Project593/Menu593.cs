@@ -23,7 +23,7 @@ public partial class Partida593 {
     expositor=new GameObject("Expositor").transform;
     expositor.SetParent(cam.transform,false);
     var muestra=Arsenal593.Crear(expositor,weapon,finish);
-    muestra.localPosition=new Vector3(0,.04f,weapon==2?-.14f:-.06f);
+    muestra.localPosition=new Vector3(0,.04f,-Arsenal593.Centro[weapon]);
    }
    cam.fieldOfView=42;
    cam.transform.SetPositionAndRotation(new Vector3(0,1.7f,2),Quaternion.Euler(-5,30+Mathf.Sin(now*.18f)*8,0));
@@ -75,17 +75,19 @@ public partial class Partida593 {
   GuardarPerfil();OcultarModelo();
  }
  void Inventario(){
-  Texto(new Rect(30,87,355,31),"ARSENAL   /   3 ARMAS LIBRES",16,suave,true);
-  for(int i=0;i<3;i++){
-   if(Boton(30,128+i*57,344,49,Arsenal593.Nombres[i].ToUpperInvariant()+"     /     "+Arsenal593.Dano[i]+" DAÑO",i==weapon)){
-    weapon=i;finish=Mathf.Clamp(PlayerPrefs.GetInt("color"+i),0,4);Equipar();
+  Texto(new Rect(30,83,350,28),"ARSENAL   /   "+Arsenal593.Nombres.Length+" ARMAS GRATIS",16,suave,true);
+  for(int i=0;i<Arsenal593.Nombres.Length;i++){
+   if(Boton(30+(i%2)*177,119+(i/2)*52,167,45,Arsenal593.Nombres[i].ToUpperInvariant(),i==weapon)){
+    weapon=i;finish=Mathf.Clamp(PlayerPrefs.GetInt("color"+i),0,Arsenal593.Acabados.Length-1);Equipar();
    }
   }
-  Texto(new Rect(30,305,360,35),"Intervalo   "+Arsenal593.Intervalo[weapon].ToString("0.###")+" s por disparo",17,suave);
-  if(Boton(30,351,344,50,"ACABADO    /    "+Arsenal593.Acabados[finish]+"    >")){
-   finish=(finish+1)%5;Equipar();
+  Texto(new Rect(30,328,350,26),Arsenal593.Tipo[weapon].ToUpperInvariant()+"    /    "+Arsenal593.Alcance[weapon]+" m",16,sol,true);
+  int cantidad=Arsenal593.Perdigones(weapon);
+  string dano=(cantidad>1?cantidad+" × ":"")+Arsenal593.Dano[weapon];
+  Texto(new Rect(30,354,352,27),dano+" de daño    ·    "+Arsenal593.Intervalo[weapon].ToString("0.###")+" s por disparo",16,Color.white);
+  if(Boton(30,391,344,45,"ACABADO    /    "+Arsenal593.Acabados[finish]+"    >")){
+   finish=(finish+1)%Arsenal593.Acabados.Length;Equipar();
   }
-  Texto(new Rect(30,403,350,37),"Equipamiento guardado en este dispositivo",15,suave);
   if(Boton(30,457,344,50,"VOLVER",true))arsenal=false;
  }
  void Menu(){

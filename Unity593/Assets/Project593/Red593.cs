@@ -11,7 +11,7 @@ public partial class Partida593 {
  int blue,gold;
  UdpClient search;
  float deadline;
- const int Magic=0x32503935;
+ const int Magic=0x33503935;
  static string Limpiar(string s)=>new string(s.Where(c=>!char.IsControl(c)&&c!='<'&&c!='>').Take(12).ToArray()).Trim();
 
  // Datagrama completo de menos de 700 bytes incluso con ocho apodos UTF-8.
@@ -55,7 +55,7 @@ public partial class Partida593 {
   CerrarBusqueda();
   try{
    search=new UdpClient(0){EnableBroadcast=true};
-   var ping=Encoding.ASCII.GetBytes("593?2");
+   var ping=Encoding.ASCII.GetBytes("593?3");
    search.Send(ping,ping.Length,new IPEndPoint(IPAddress.Broadcast,Port));
    deadline=now+3;info="Buscando en la red local…";
   }catch(SocketException){CerrarBusqueda();info="Usa la IP del anfitrión.";}
@@ -65,7 +65,7 @@ public partial class Partida593 {
   try{
    if(search.Available>0){
     IPEndPoint from=null;
-    if(Encoding.ASCII.GetString(search.Receive(ref from))=="593!2"&&from.Port==Port){
+    if(Encoding.ASCII.GetString(search.Receive(ref from))=="593!3"&&from.Port==Port){
      ip=from.Address.ToString();info="Sala detectada. Pulsa Unirme.";CerrarBusqueda();return;
     }
    }

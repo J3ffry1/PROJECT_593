@@ -17,7 +17,7 @@ public partial class Partida593:MonoBehaviour {
   [NonSerialized] public int seq;
  }
  [Serializable] public class Msg {
-  public string tag="593v2",nick;
+  public string tag="593v3",nick;
   public int weapon,finish;
   public int seq,epoch,look,outfit;
   public Vector3 pos;
@@ -86,7 +86,7 @@ public partial class Partida593:MonoBehaviour {
   }catch(Exception e){Close(e.Message);}
  }
  void Close(string s){
-  if(udp!=null&&host!=null)try{var bye=Encoding.ASCII.GetBytes("593-2");udp.Send(bye,bye.Length,host);}catch(SocketException){}
+  if(udp!=null&&host!=null)try{var bye=Encoding.ASCII.GetBytes("593-3");udp.Send(bye,bye.Length,host);}catch(SocketException){}
   FinVista();blue=gold=0;fx.Clear();ResetFPS();
   udp?.Close();udp=null;me=null;peers.Clear();ends.Clear();list=Array.Empty<Peer>();phase=received=seq=0;epoch=-1;info=s;
   foreach(var b in bodies.Values)Destroy(b);bodies.Clear();
@@ -113,7 +113,16 @@ public partial class Partida593:MonoBehaviour {
   if(!m.fire||now<p.cool)return;
   p.cool=now+Arsenal593.Intervalo[p.weapon];p.shots++;
   Vector3 eye=p.pos+Vector3.up*1.55f,dir=Quaternion.Euler(m.pitch,m.yaw,0)*Vector3.forward;
-  float best=Physics.Raycast(eye,dir,out var hit,70,1)?hit.distance:70;
+  int cantidad=Arsenal593.Perdigones(p.weapon);
+  for(int i=0;i<cantidad&&phase==1;i++){
+   float angulo=(i-1)*Mathf.PI/3;
+   var tiro=i==0?dir:Quaternion.Euler(m.pitch,m.yaw,0)*new Vector3(.068f*Mathf.Cos(angulo),.068f*Mathf.Sin(angulo),1).normalized;
+   Impacto(p,eye,tiro);
+  }
+ }
+ void Impacto(Peer p,Vector3 eye,Vector3 dir){
+  int alcance=Arsenal593.Alcance[p.weapon];
+  float best=Physics.Raycast(eye,dir,out var hit,alcance,1)?hit.distance:alcance;
   Peer target=null;
   foreach(var other in peers.Values){
    if(p==other||(teams&&p.team==other.team)||other.hp<=0||other.shield>now)continue;
@@ -143,16 +152,16 @@ public partial class Partida593:MonoBehaviour {
      if(src.Equals(host))RecibirEstado(bytes);
     }else{
      var json=Encoding.UTF8.GetString(bytes);
-     if(json=="593?2"){
+     if(json=="593?3"){
       if(phase==0&&peers.Count<8){
-       var reply=Encoding.UTF8.GetBytes("593!2");udp.Send(reply,reply.Length,src);
+       var reply=Encoding.UTF8.GetBytes("593!3");udp.Send(reply,reply.Length,src);
       }
       continue;
      }
-     if(json=="593-2"){peers.Remove(src.ToString());ends.Remove(src.ToString());continue;}
+     if(json=="593-3"){peers.Remove(src.ToString());ends.Remove(src.ToString());continue;}
      if(json[0]!='{'||json[json.Length-1]!='}')continue;
      var m=JsonUtility.FromJson<Msg>(json);
-     if(m==null||m.outfit<0||m.outfit>=46656||m.outfit/7776!=m.look||m.tag!="593v2"||!Arsenal593.Valido(m.weapon,m.finish)||string.IsNullOrEmpty(m.nick)||m.nick.Length>12||m.look<0||m.look>=6)continue;
+     if(m==null||m.outfit<0||m.outfit>=46656||m.outfit/7776!=m.look||m.tag!="593v3"||!Arsenal593.Valido(m.weapon,m.finish)||string.IsNullOrEmpty(m.nick)||m.nick.Length>12||m.look<0||m.look>=6)continue;
      var key=src.ToString();
      if(!peers.TryGetValue(key,out var p)){
       if(phase!=0||peers.Count>=8)continue;
@@ -219,8 +228,9 @@ public partial class Partida593:MonoBehaviour {
   var aim=Quaternion.Euler(pitch,yaw,0);
   var eye=cc.transform.position+Vector3.up*1.55f;
   var offset=aim*new Vector3(.47f,.32f,-2.45f);
-  var intended=eye+aim*Vector3.forward*70;
-  if(third&&Physics.Raycast(eye,aim*Vector3.forward,out var point,70,1))intended=point.point;
+  int alcance=Arsenal593.Alcance[me.weapon];
+  var intended=eye+aim*Vector3.forward*alcance;
+  if(third&&Physics.Raycast(eye,aim*Vector3.forward,out var point,alcance,1))intended=point.point;
   if(third&&Physics.SphereCast(eye,.16f,offset.normalized,out var wall,offset.magnitude,1))
    offset=offset.normalized*Mathf.Max(0,wall.distance-.05f);
   bool visible=third&&offset.sqrMagnitude>.52f;
@@ -237,8 +247,8 @@ public partial class Partida593:MonoBehaviour {
   if(udp==null){BuscarRespuesta();if(!closet)Portada();return;}
   if(Input.GetKeyDown(KeyCode.Escape)){Close("");return;}
   try{
-   Read();if(host!=null&&now-lastFrame>(me==null?6:12)){Close("Sin respuesta. Revisa IP, WiFi y sala.");return;}
-   if(now>=next){Tick();next=now+.05f;}
+   Read();if(host!=null&&now-lastFrame>(me==null?6:12)){Close("Revisa la IP, la WiFi y la versión del juego.");return;}
+   if(now>=next){Tick();next=Mathf.Max(next+.05f,now+.001f);}
    if(phase!=1)Portada();else if(modelo||expositor)OcultarModelo();
    if(me!=null){View();if(phase==1)Move();}
   }catch(SocketException e){Close(e.Message);}

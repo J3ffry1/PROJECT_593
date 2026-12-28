@@ -6,3 +6,4 @@ Unity593 es el proyecto, con URP 17.7.0. Assets en la raíz contiene el original
 - Pruebas593.cs se excluye del jugador con UNITY_EDITOR. Abre sockets de prueba solo en loopback y no crea bots. La escena de compilación figura en EditorBuildSettings.
 - La prueba con AVD empleó un adaptador externo local Enlace593 en work. No está en Assets ni en la APK. Los teléfonos se conectan al anfitrión directamente. El código de prueba de Unity tampoco forma parte del jugador.
 Sensibilidad593.cs gestiona los dedos de movimiento, disparo y vista, los ajustes de ambos ejes en FPS/TPS y las preferencias giro593X/Y. El botón de la portada o Ajustes en partida (F2 en PC) abre el panel.
+- Versión 0.2.0. El protocolo ahora es v3 (593?3 / 593!3) para evitar clientes sin las cinco armas nuevas. Se mantienen los primeros tres índices. El anfitrión gestiona alcance y daño incluyendo los siete rayos de Trueno.

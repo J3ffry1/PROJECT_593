@@ -10,3 +10,4 @@
 - El primer arranque de los AVD bajo carga mostró avisos de System UI y system. Tras esperar se pudo jugar. No hay mediciones válidas de rendimiento en hardware físico.
 - Ambos AVD informaron 10.0.2.16 incluso con WiFi virtual compartida. La búsqueda no encontró la otra sala. Prueba por IPv4 a través de un enlace UDP temporal en loopback, externo al juego. Falta validar WiFi directa y descubrimiento en teléfonos.
 - Título y encuadre del arma corregidos y comprobados en la última APK. Quedan detalles de agarre y ajuste de ropa.
+- La sensibilidad fija era insuficiente. Se parametrizó el giro y se conserva la función original de cada dedo durante todo el gesto. No mezclar clientes con la versión anterior de tres armas.

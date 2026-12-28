@@ -24,3 +24,4 @@ $apk=(Get-ChildItem .\Unity593\Builds\Android\*.apk | Sort-Object LastWriteTime 
 & "$a\SDK\platform-tools\adb.exe" devices
 ~~~
 En GitHub, la APK se adjunta a [v0.1.0-android.1](https://github.com/J3ffry1/PROJECT_593/releases/tag/v0.1.0-android.1). La carpeta Builds sigue excluida del historial.
+0.2.0, Android versionCode 2. Instalar la misma versión en toda la sala.

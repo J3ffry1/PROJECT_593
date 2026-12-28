@@ -23,17 +23,23 @@ public partial class Partida593 {
   }
   try{
    var h=Nodo();h.nick="Local";h.peers.Add("yo",h.me=new Peer{id=1,nick=h.nick});h.serial=1;
+   h.Girar(new Vector2(100,100),.17f);
+   Exigir(Mathf.Approximately(h.yaw,34)&&Mathf.Approximately(h.pitch,-27.2f),"giro rápido por defecto");
+   h.sensibilidadX=Limite(999);h.sensibilidadY=Limite(1);h.yaw=h.pitch=0;
+   h.Girar(new Vector2(100,100),.17f);
+   Exigir(Mathf.Approximately(h.yaw,68)&&Mathf.Approximately(h.pitch,-8.5f),"límites independientes de giro");
+   h.yaw=h.pitch=0;
    h.Begin();Exigir(h.phase==0,"inicio sin dos jugadores");
    for(int j=1;j<=8;j++){
     var c=Nodo();c.host=(IPEndPoint)h.udp.Client.LocalEndPoint;
-    c.Send(new Msg{seq=1,look=j%6,outfit=j%6*9331,nick="Prueba "+j,weapon=j%3,finish=j%5},c.host);
+    c.Send(new Msg{seq=1,look=j%6,outfit=j%6*9331,nick="Prueba "+j,weapon=j%Arsenal593.Nombres.Length,finish=j%5},c.host);
     Leer(h);
     Exigir(h.peers.Count==Math.Min(j+1,8),"límite de sala");
    }
    h.Tick();
    for(int j=1;j<=7;j++){
     var c=nodos[j];Leer(c);
-    Exigir(c.list.Length==8&&c.me.id==j+1&&c.me.weapon==j%3&&c.me.finish==j%5&&c.me.outfit==j%6*9331,"estado de sala");
+    Exigir(c.list.Length==8&&c.me.id==j+1&&c.me.weapon==j%Arsenal593.Nombres.Length&&c.me.finish==j%5&&c.me.outfit==j%6*9331,"estado de sala");
    }
    h.teams=true;h.Begin();h.Tick();Leer(nodos[1]);
    Exigir(nodos[1].teams&&nodos[1].phase==1&&h.list.Count(q=>q.team==1)==4,"inicio 4 contra 4");
@@ -61,6 +67,19 @@ public partial class Partida593 {
    h.me.weapon=2;h.me.kills=29;Tiro();h.now+=.5f;Tiro();
    Exigir(h.phase==2&&h.me.kills==30,"fin de partida");
    h.Begin();Exigir(h.phase==1&&h.me.kills==0,"revancha");
+   Exigir(!Arsenal593.Valido(8,0)&&!Arsenal593.Valido(-1,0),"rechazo de arma inválida");
+   for(int w=0;w<8;w++){
+    foreach(var p in h.peers.Values){p.pos=new Vector3(8,12,0);p.shield=0;p.hp=100;}
+    h.me.pos=Vector3.up*12;h.me.weapon=w;h.me.cool=0;
+    rival.pos=h.me.pos+Vector3.forward*2;
+    Tiro();
+    int esperado=Mathf.Max(0,100-Arsenal593.Dano[w]*Arsenal593.Perdigones(w));
+    Exigir(rival.hp==esperado&&h.me.cool>h.now,"daño de "+Arsenal593.Nombres[w]);
+    h.now+=2;
+   }
+   h.me.weapon=3;rival.hp=100;rival.pos=h.me.pos+Vector3.forward*18;Tiro();
+   Exigir(rival.hp==100,"alcance de escopeta");
+   Debug.Log("PRUEBA 593 OK: sensibilidad 50–400, ocho armas, daño y alcance de Trueno");
    Debug.Log("PRUEBA 593 OK: daño, cadencia, fuego amigo, puntuación, reaparición, fin y revancha");
    for(int i=0;i<6;i++){
     var a=Avatar593.Crear(i,Vector3.up*40);

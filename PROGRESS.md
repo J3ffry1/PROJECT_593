@@ -14,3 +14,4 @@
 - Dos emuladores 36.1 con la APK final. Prueba por IPv4 con reenvío UDP temporal local por aislamiento entre AVD. Sala 2/8, inicio de ambos modos, Azul y Oro, movimiento, FPS/TPS, resultados al salir, portada, arma completa y persistencia entre instalaciones. Sin errores Unity:E ni AndroidRuntime:E al consultar logcat al final. Capturas reales en Pruebas/Android. Cerrados emuladores y enlace. Sin prueba en teléfonos.
 - Repositorio privado J3ffry1/PROJECT_593 creado por solicitud del propietario. Remoto origin y portada README.md configurados. La APK se distribuye como adjunto de versión.
 - 0.2.0 en curso. Sensibilidad horizontal y vertical 50–400 %, inicio 200/160, botones y arrastre. Ajustes de partida sin desconectar.
+- Versión 0.2.0 en compilación. Armas 4–8 añadidas, selección en dos columnas. android-20261227-213343.log contiene 4 pruebas correctas de editor, incluidos los límites 50–400, daño de las ocho armas y alcance de la escopeta.
