@@ -1,2 +1,3 @@
 Continúa PROJECT 593 en C:\Users\jeffr\Documents\Codex\2026-12-27\comienza-inmediatamente-el-desarrollo-de-project\outputs\PROJECT_593. Lee CONTINUAR_EN_ANTIGRAVITY.md y los registros. Trabaja en Unity593, preserva los cambios, ejecuta Arranque593.Ejecutar, prueba LAN, actualiza los siete documentos y haz commits locales sin publicar. No inventes pruebas.
 Verifica que la APK elegida sea de la versión con Red593 y Arsenal593. Revisa ERRORS.md y usa Compilar.ps1.
+La APK de red v2 ya compila y verifica firma. Usa Project593-20261227-204214.apk.

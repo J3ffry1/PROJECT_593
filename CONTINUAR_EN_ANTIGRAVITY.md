@@ -14,4 +14,5 @@ Shooter 3D gratuito optimizado para Android, WiFi local de 2 a 8 humanos, sin bo
 - La APK base Project593-20261227-202935.apk abrió en el emulador 36.1 tras reintentar. Verificados menú, mapa, vestidor y sala en espera con IP. Es incompatible con red v2.
 
 ## Punto de reanudación
-Segundo batch en curso. Esperar el resultado antes de abrir el editor, comprobar firma, instalar la APK nueva en dos AVD y probar ambas cámaras y modos. No hay teléfonos físicos conectados. Ver ERRORS.md, TASKS.md y PROGRESS.md.
+Versión actual en Unity593/Builds/Android/Project593-20261227-204214.apk (35 349 335 bytes). Unity terminó con código 0, apksigner verificó v2 y aapt confirmó API mínima 26, objetivo 36, ec.j3ffry.project593, ARM64 y permiso INTERNET. Es una APK de desarrollo con firma de depuración. Sigue probar dos AVD y después dispositivos físicos.
+
