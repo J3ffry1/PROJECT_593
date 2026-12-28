@@ -1,0 +1,28 @@
+FBX version: 7400
+Jeffry UV OK 15984
+Jeffry 18283 ['Extra', 'Face', 'Hair', 'Hands', 'Pants', 'Shoes', 'Top'] OK
+FBX version: 7400
+Chepo UV OK 15984
+Chepo 15637 ['Extra', 'Face', 'Hair', 'Hands', 'Pants', 'Shoes', 'Top'] OK
+FBX version: 7400
+Enano UV OK 15984
+Enano 17297 ['Face', 'Hair', 'Hands', 'Pants', 'Shoes', 'Top'] OK
+FBX version: 7400
+Dereck UV OK 15984
+Dereck 19131 ['Extra', 'Face', 'Hair', 'Hands', 'Pants', 'Shoes', 'Top'] OK
+FBX version: 7400
+Jaden UV OK 15984
+Jaden 14555 ['Face', 'Hair', 'Hands', 'Pants', 'Shoes', 'Top'] OK
+FBX version: 7400
+Geraldine UV OK 15984
+Geraldine 15887 ['Extra', 'Face', 'Hair', 'Hands', 'Pants', 'Shoes', 'Top'] OK
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+168 combinaciones pieza/esqueleto en reposo OK
+Blender 4.3.2
+
+Blender quit

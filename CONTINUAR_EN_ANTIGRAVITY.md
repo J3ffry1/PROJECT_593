@@ -1,0 +1,3 @@
+# Transferencia de PROJECT 593
+Abrir C:\Users\jeffr\Documents\Codex\2026-12-27\comienza-inmediatamente-el-desarrollo-de-project\outputs\PROJECT_593. Proyecto C:\Users\jeffr\Documents\Codex\2026-12-27\comienza-inmediatamente-el-desarrollo-de-project\outputs\PROJECT_593\Unity593. Continuar la copia sin reiniciar. Último paso — plantilla instalada. Sigue importar Assets y compilar. Sin APK ni pruebas físicas. Ver BUILD_ANDROID.md y TASKS.md.
+Objetivo Android 2–8 humanos por WiFi sin internet, bots, cuentas ni pagos. Personalización gratuita de ropa, pelo y armas, FPS y TPS, todos contra todos y equipos, guardado local, menú cinematográfico y rendimiento móvil.

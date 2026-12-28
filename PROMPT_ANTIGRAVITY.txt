@@ -1,0 +1,1 @@
+Continúa PROJECT 593 en C:\Users\jeffr\Documents\Codex\2026-12-27\comienza-inmediatamente-el-desarrollo-de-project\outputs\PROJECT_593. Lee CONTINUAR_EN_ANTIGRAVITY.md y los registros. Trabaja en Unity593, preserva los cambios, ejecuta Arranque593.Ejecutar, prueba LAN, actualiza los siete documentos y haz commits locales sin publicar. No inventes pruebas.

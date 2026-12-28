@@ -1,0 +1,26 @@
+# PROJECT 593 · LAN · Avance 04
+Fuentes unificadas para Unity 6 Universal 3D, modelos y conceptos de referencia. No es una APK ni un proyecto Unity inicializado. No hacen falta los ZIP anteriores. Sin bots ni cuentas. Para Codex basta leer CONTINUAR_EN_CODEX.txt.
+
+## Qué abrir
+- Blender/Elenco.blend contiene los seis avatares originales estilizados con esqueleto. Blender/Rostros.png y Blender/Elenco.png son renders de esta edición. De izquierda a derecha, Jeffry, Chepo, Enano, Dereck, Jaden y Geraldine. Los rostros son interpretaciones artísticas. Chepo lleva una camiseta blanca con insignia original.
+- Arte/LaCuadra.blend contiene el mapa editable. El archivo PNG de esa carpeta es una vista general.
+- Assets contiene los siete FBX y scripts C#. Referencias reúne conceptos previos. Los scripts Python reconstruyen o verifican las mallas, no se necesitan para jugar. Ejecutar mapa.py o elenco.py sobrescribe los recursos correspondientes.
+
+## Montaje para Unity
+En Unity Hub creá un proyecto Universal 3D vacío con Unity 6 LTS y el módulo Android con SDK, NDK y OpenJDK. Copiá las dos subcarpetas de Assets dentro de Assets del proyecto. En Project Settings > Player seleccioná Active Input Handling = Input Manager (Old) y reiniciá si lo pide. Conservá las entradas estándar Horizontal, Vertical, Mouse X e Y. En los avatares usá Rig Generic sin Optimize Game Objects. Conservá nombres y materiales FBX.
+En el menú Project 593 elegí 1 - Verificar recursos y 2 - Crear La Cuadra. Pulsá Play. Para Android activá el perfil Android y orientación horizontal. Con la escena generada guardada y activa, usá 3 - Compilar APK de prueba. El script usa el perfil existente, incluye esa escena y solicita permiso de sockets durante la compilación. Guarda la APK de desarrollo en Builds/Android si la compilación tiene éxito. No es una compilación de distribución.
+
+## Prueba en casa
+1. Usá dos dispositivos de confianza con la misma versión y WiFi sin aislamiento entre clientes. No abras puertos del router. También se puede probar con el editor como anfitrión y otro equipo como cliente. Permití la aplicación en la red privada si Windows lo pide.
+2. Introducí tu apodo. En Vestidor, tocá cada fila para cambiar de variante. Podés alternar vista de rostro y cuerpo, girar, restaurar y generar combinaciones. Elegí primero una ranura de conjunto, después editá y pulsá Guardar y volver. Cambiar de ranura o personaje descarta lo que no guardaste. Hay diez ranuras por personaje en PlayerPrefs. Los accesorios se cambian en grupo. Los guantes permanecen unidos a las manos de Dereck.
+3. Creá sala en el primer equipo. Introducí su IPv4 WiFi local en el otro y pulsá Unirme por IP. Si hay varias direcciones, consultá los ajustes WiFi del anfitrión. Protocolo de prueba UDP 29593, sin cifrado ni autenticación. No usar en redes públicas.
+4. Iniciá con dos o más nombres. En PC usá WASD, ratón, clic izquierdo, espacio, V para cambiar de cámara y Escape para salir. En móvil, arrastrá a la izquierda para moverte y a la derecha para mirar. Hay controles de salto, disparo y cambio de perspectiva.
+5. Comprobá ambos atuendos, movimiento, daño, reaparición, resultados y revancha. La sala admite de 2 a 8 personas. Todos contra todos, diez minutos o treinta bajas. Un tipo de disparo por rayos, 25 de daño, 100 de vida. El anfitrión lleva puntos y reapariciones. Usa conexión por IP directa sin servidor externo.
+
+## Verificación y límites
+Blender 4.3.2 reimportó seis FBX con 17 huesos por personaje y comprobó pesos, deformación de una pierna y 168 combinaciones de prenda y esqueleto en reposo. En el mapa se verificó el suelo de ocho posiciones en nueve puntos cada una. Ver Blender/resultados.txt y Arte/resultados.txt. No se comprobó cada postura ni el ajuste de cada combinación en movimiento.
+Unity y Android no están instalados en el entorno de generación. El código, cámara, vestidor, red y compilador de APK requieren pruebas reales. Interfaz provisional, locomoción procedural, sin animaciones faciales ni clips de combate. Pendientes: pruebas de rendimiento y compatibilidad, reconexión, detección automática de salas, duelo por equipos, catálogo de armas, audio y efectos. La comunicación presupone clientes de confianza. No hay garantía de rendimiento ni de entrega de cada datagrama.
+
+## Avance 04 · personajes
+Se modificaron solo los modelos y materiales de los seis personajes y el código que carga las texturas. Los conceptos son interpretaciones ficticias. Cada cara usa una región UV de Retratos.png, con rasgos y expresión fijos. La proyección favorece ángulos frontales y puede estirarse en los laterales. Algodon.png aporta el detalle de las prendas. Conservá ambas imágenes junto a los FBX en Resources/Elenco. En Unity mantené los nombres originales de materiales y las texturas sRGB con tamaño máximo de al menos 2048. En Algodon.png usá Repeat. Los tonos e iluminación pueden variar entre Blender y URP. Comprobá la tasa de cuadros y los cruces de ropa durante la animación antes de publicar.
+El archivo Blender/Elenco.blend contiene las texturas empaquetadas. Para verlo en Blender, seleccioná la vista de cámara y el modo Renderizado. Blender/portable.py permite producir una copia GLB al ejecutar el script sobre el archivo .blend con Blender en segundo plano. Los materiales portátiles aproximan los de Blender.

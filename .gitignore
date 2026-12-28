@@ -1,0 +1,11 @@
+Unity593/Library/
+Unity593/Temp/
+Unity593/Logs/
+Unity593/UserSettings/
+Unity593/Builds/
+Unity593/obj/
+Unity593/.vs/
+Unity593/*.sln*
+Unity593/*.csproj
+*.log
+*.apk
