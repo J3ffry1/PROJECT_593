@@ -145,10 +145,12 @@ public class Avatar593 : MonoBehaviour {
   if(Arma){
    Arma.localPosition=new Vector3(.085f,1.28f+ritmo+Mathf.Abs(onda)*amplitud*.019f,.385f);
    foreach(string key in antebrazos)if(huesos.TryGetValue(key,out var t)&&baseArm.TryGetValue(key,out var q))t.localRotation=q;
-   Apuntar("R",new Vector3(0,-.082f,-.113f));
-   Apuntar("L",new Vector3(0,-.058f,.092f));
+   bool derecha=huesos.TryGetValue("UpperArmR",out var brazo)&&transform.InverseTransformPoint(brazo.position).x>0;
+   Apuntar(derecha?"R":"L",new Vector3(.01f,-.088f,-.139f));
+   Apuntar(derecha?"L":"R",new Vector3(-.036f,-.048f,.017f));
   }
  }
  readonly string[] antebrazos={"LowerArmL","LowerArmR"};
  readonly Dictionary<string,Quaternion> baseArm=new Dictionary<string,Quaternion>();
 }
+

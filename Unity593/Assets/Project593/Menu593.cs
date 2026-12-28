@@ -3,6 +3,7 @@ using System.Linq;
 
 public partial class Partida593 {
  Avatar593 modelo;
+ Transform expositor;
  bool arsenal;
  int lastKills;
  float killUntil;
@@ -10,22 +11,41 @@ public partial class Partida593 {
  GUIStyle texto;
  void OcultarModelo(){
   if(modelo)Destroy(modelo.gameObject);
-  modelo=null;cam.fieldOfView=64;
+  if(expositor)Destroy(expositor.gameObject);
+  expositor=null;modelo=null;cam.fieldOfView=64;
  }
  void Portada(){
   if(saveAt>0&&now>saveAt)GuardarPerfil();
+  if(arsenal){
+   if(!expositor){
+    if(modelo)Destroy(modelo.gameObject);
+    modelo=null;
+    expositor=new GameObject("Expositor").transform;
+    expositor.SetParent(cam.transform,false);
+    var muestra=Arsenal593.Crear(expositor,weapon,finish);
+    muestra.localPosition=new Vector3(0,.04f,weapon==2?-.14f:-.06f);
+   }
+   cam.fieldOfView=42;
+   cam.transform.SetPositionAndRotation(new Vector3(0,1.7f,2),Quaternion.Euler(-5,30+Mathf.Sin(now*.18f)*8,0));
+   float ancho=Screen.width*540f/Screen.height;
+   float distancia=Mathf.Max(1.68f,1.45f*540/(ancho-425)/.7677f);
+   expositor.localPosition=new Vector3(.7677f*distancia*203/ancho,.018f*Mathf.Sin(now*2),distancia);
+   expositor.localRotation=Quaternion.Euler(-6,74+Mathf.Sin(now*.8f)*26,-9);
+   return;
+  }
+  if(expositor){Destroy(expositor.gameObject);expositor=null;}
   if(!modelo){
    modelo=Avatar593.Crear(look,new Vector3(0,.025f,4));
    modelo.Aplicar(RopaLocal());
    modelo.Arma=Arsenal593.Crear(modelo.transform,weapon,finish);
    modelo.Arma.localPosition=new Vector3(.085f,1.28f,.385f);
   }
-  var foco=modelo.transform.position+Vector3.up*(arsenal?1.25f:.97f);
-  float angle=Mathf.Sin(now*.25f)*13+(arsenal?54:19);
-  var q=Quaternion.Euler(arsenal?3:-4,angle,0);
-  float target=arsenal?26:43;
+  var foco=modelo.transform.position+Vector3.up*(1.02f);
+  float angle=Mathf.Sin(now*.25f)*13+(18);
+  var q=Quaternion.Euler(-4,angle,0);
+  float target=43;
   cam.fieldOfView=Mathf.Lerp(cam.fieldOfView,target,1-Mathf.Exp(-5*Time.deltaTime));
-  float dist=arsenal?1.89f:2.96f;
+  float dist=3.14f;
   var x=Mathf.Min(.235f,202f*Screen.height/(540*Screen.width));
   cam.transform.SetPositionAndRotation(foco-q*new Vector3(2*x*dist*cam.aspect*Mathf.Tan(cam.fieldOfView*.00872665f),0,dist),q);
   modelo.transform.rotation=Quaternion.Euler(0,180+Mathf.Sin(now*.4f)*4,0);
@@ -83,7 +103,7 @@ public partial class Partida593 {
  }
  string Marcador()=>teams?"AZUL  "+blue+"    /    ORO  "+gold:"TODOS CONTRA TODOS";
  void Sala(){
-  Texto(new Rect(30,78,344,30),phase==2?"RESULTADOS   /   "+Marcador():Modo(teams)+"    "+list.Length+"/8",15,sol,true);
+  Texto(new Rect(30,78,344,30),me==null?"BUSCANDO ANFITRIÓN":phase==2?"RESULTADOS   /   "+Marcador():Modo(teams)+"    "+list.Length+"/8",15,sol,true);
   string detalle=host==null?"IP   "+local:(me==null?"Conectando a ":"Sala   ")+ip;
   if(phase==2&&list.Length>0){
    if(teams)detalle=blue==gold?"Empate":blue>gold?"Victoria del equipo azul":"Victoria del equipo oro";
@@ -147,8 +167,8 @@ public partial class Partida593 {
   if(phase==1&&me!=null){HUD(w,scale);return;}
   Caja(new Rect(0,0,406,540),tinta);
   Caja(new Rect(0,0,6,540),sol);
-  Texto(new Rect(28,9,270,65),"PROJECT",39,Color.white,true);
-  Texto(new Rect(219,9,155,65),"593",45,sol,true);
+  Texto(new Rect(28,9,213,65),"PROJECT",38,Color.white,true);
+  Texto(new Rect(242,9,135,65),"593",45,sol,true);
   Caja(new Rect(30,72,344,2),panel);
   Caja(new Rect(w-241,453,241,66),tinta);
   Texto(new Rect(w-223,458,220,28),"LA CUADRA   /   "+names[look],16,sol,true);
@@ -157,4 +177,5 @@ public partial class Partida593 {
   if(udp!=null)Sala();else if(arsenal)Inventario();else Menu();
  }
 }
+
 

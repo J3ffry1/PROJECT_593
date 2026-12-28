@@ -174,6 +174,7 @@ public partial class Partida593:MonoBehaviour {
   foreach(var kv in peers)if(kv.Key!="yo")EnviarEstado(kv.Value.id,ends[kv.Key]);
  }
  void View(){
+  if(phase!=1&&bodies.Count==0&&!cc.enabled)return;
   if(phase!=1||bodies.Count!=list.Length-1){
    foreach(var id in bodies.Keys.Where(id=>phase!=1||!list.Any(p=>p.id==id)).ToArray()){Destroy(bodies[id]);bodies.Remove(id);}
   }
@@ -247,11 +248,12 @@ public partial class Partida593:MonoBehaviour {
   try{
    Read();if(host!=null&&now-lastFrame>(me==null?6:12)){Close("Sin respuesta. Revisa IP, WiFi y sala.");return;}
    if(now>=next){Tick();next=now+.05f;}
-   if(phase!=1)Portada();else if(modelo)OcultarModelo();
+   if(phase!=1)Portada();else if(modelo||expositor)OcultarModelo();
    if(me!=null){View();if(phase==1)Move();}
   }catch(SocketException e){Close(e.Message);}
  }
 }
+
 
 
 
