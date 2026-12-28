@@ -8,3 +8,4 @@
 - [ ] Ejecutar pruebas de juego y recompilar los cambios.
 
 - [x] Pasar pruebas automáticas del editor.
+- [x] Comprobar visualmente la APK base en emulador.
