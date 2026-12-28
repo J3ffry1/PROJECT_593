@@ -7,3 +7,4 @@ $project=(Resolve-Path .\Unity593).Path
 Start-Process -FilePath $editor -WindowStyle Hidden -ArgumentList "-batchmode -quit -projectPath `"$project`" -buildTarget Android -executeMethod Arranque593.Ejecutar -logFile `"$project\android.log`"" -Wait
 ```
 API 26 a 36, IL2CPP ARM64, ec.j3ffry.project593, horizontal, Input Manager clásico. Git ignora Builds y cachés.
+Preferir .\Compilar.ps1 desde la raíz para evitar rutas largas. Registra Unity593/android-*.log y espera al editor.
