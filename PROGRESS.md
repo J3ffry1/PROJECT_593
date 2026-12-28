@@ -15,3 +15,4 @@
 - Repositorio privado J3ffry1/PROJECT_593 creado por solicitud del propietario. Remoto origin y portada README.md configurados. La APK se distribuye como adjunto de versión.
 - 0.2.0 en curso. Sensibilidad horizontal y vertical 50–400 %, inicio 200/160, botones y arrastre. Ajustes de partida sin desconectar.
 - Versión 0.2.0 en compilación. Armas 4–8 añadidas, selección en dos columnas. android-20261227-213343.log contiene 4 pruebas correctas de editor, incluidos los límites 50–400, daño de las ocho armas y alcance de la escopeta.
+- Build 0.2.0 con Arranque593.Ejecutar correcto. APK de 35 355 095 bytes (213443), apksigner v2 y aapt correctos. Actualización desde 0.1.0 con adb install -r, se conservaron arma 2, color 1 y TPS.

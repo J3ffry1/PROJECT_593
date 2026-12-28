@@ -2,17 +2,23 @@
 
 Juego de disparos para Android en primera y tercera persona. Admite de 2 a 8 personas por WiFi local, sin bots, cuentas, compras ni conexión obligatoria a internet.
 
-[Descargar la APK de prueba](https://github.com/J3ffry1/PROJECT_593/releases/tag/v0.1.0-android.1) · [Compilación](BUILD_ANDROID.md) · [Progreso](PROGRESS.md) · [Pruebas en Android](Pruebas/Android)
+[Descargar la APK de prueba](https://github.com/J3ffry1/PROJECT_593/releases/tag/v0.2.0-android.1) · [Compilación](BUILD_ANDROID.md) · [Progreso](PROGRESS.md) · [Pruebas en Android](Pruebas/Android)
 
 ![Portada de PROJECT 593](Pruebas/Android/01-Portada.png)
 
 ## Jugar en la red local
 
-Con la misma versión en ambos dispositivos, el anfitrión elige el modo y pulsa **Crear sala**. El resto puede pulsar **Buscar** o introducir la IPv4 del anfitrión y pulsar **Unirme**. La partida se habilita al reunir al menos dos jugadores. Usar una red de confianza con comunicación entre dispositivos por UDP 29593.
+Con la versión 0.2.0 (red v3) en ambos dispositivos, el anfitrión elige el modo y pulsa **Crear sala**. El resto puede pulsar **Buscar** o introducir la IPv4 del anfitrión y pulsar **Unirme**. La partida se habilita al reunir al menos dos jugadores. Usar una red de confianza con comunicación entre dispositivos por UDP 29593.
 
 - Todos contra todos y duelo por equipos en La Cuadra.
-- Seis personajes, diez conjuntos por personaje y tres armas con cinco acabados.
+- Seis personajes, diez conjuntos por personaje y ocho armas con cinco acabados por arma.
 - Movimiento y cámara táctiles, salto, disparo y cambio de perspectiva.
+
+## Novedades de la versión 0.2.0
+
+Abre **Sensibilidad** en la portada o **Ajustes** durante una partida. Los dos ejes se regulan del 50 % al 400 %. El perfil Rápida viene seleccionado de inicio con giro horizontal al 200 % y vertical al 160 %. Original recupera la velocidad de la primera versión. La partida en red continúa mientras ajustas la cámara.
+
+En **Arsenal** puedes elegir Cóndor, Colibrí, Volcán, Trueno, Marea, Lince, Quinde o Páramo. Cada arma muestra el alcance, el daño y el intervalo entre disparos. Trueno dispara siete perdigones por tiro. Los acabados se recuerdan por separado.
 
 ## Estado de las pruebas
 

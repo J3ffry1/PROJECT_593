@@ -1,8 +1,8 @@
 # Compilar para Android
 
-Última APK verificada — Unity593/Builds/Android/Project593-20261227-205824.apk
-44 846 295 bytes. SHA-256 74428EBF50EED7E57E42C2D63E1AB685AB026E55A4851972BF333B88581321B8
-Firma de depuración válida v2. Unity devolvió 0 en Unity593/android-20261227-205803.log. Build de desarrollo para pruebas, fuera de Git. Conservar APK anteriores, en especial la base 202935, incompatible en red con la actual.
+Última APK verificada — Unity593/Builds/Android/Project593-20261227-213443.apk
+35 355 095 bytes. SHA-256 C3EFE565B06B60923E37327730CBA53C58E104923AD35738970FFDEE6955C430
+Firma de depuración válida v2. Unity devolvió 0 en Unity593/android-20261227-213343.log. Build de desarrollo para pruebas, fuera de Git. Conservar APK anteriores, en especial la base 202935, incompatible en red con la actual.
 
 ## Entorno
 Unity 6000.7.1f1 y URP 17.7.0. Android Build Support del editor con SDK 34/36/37.0, build-tools 36.0.0, NDK r27c, OpenJDK 17.0.21.1 y Gradle 9.3.1. IL2CPP ARM64, minSdk 26, targetSdk 36, horizontal, Input Manager clásico, ec.j3ffry.project593. Permiso INTERNET para los sockets LAN.
@@ -23,5 +23,5 @@ $apk=(Get-ChildItem .\Unity593\Builds\Android\*.apk | Sort-Object LastWriteTime 
 & "$a\SDK\build-tools\36.0.0\aapt.exe" dump badging $apk
 & "$a\SDK\platform-tools\adb.exe" devices
 ~~~
-En GitHub, la APK se adjunta a [v0.1.0-android.1](https://github.com/J3ffry1/PROJECT_593/releases/tag/v0.1.0-android.1). La carpeta Builds sigue excluida del historial.
+En GitHub, la APK se adjunta a [v0.2.0-android.1](https://github.com/J3ffry1/PROJECT_593/releases/tag/v0.2.0-android.1). La carpeta Builds sigue excluida del historial.
 0.2.0, Android versionCode 2. Instalar la misma versión en toda la sala.
