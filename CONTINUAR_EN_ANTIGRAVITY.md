@@ -1,6 +1,6 @@
 # PROJECT 593 · Continuidad
 
-Abrir C:\Users\jeffr\Documents\Codex\2026-12-27\comienza-inmediatamente-el-desarrollo-de-project\outputs\PROJECT_593 en Antigravity. Es la raíz Git sin remoto. Unity abre la subcarpeta Unity593. No volver a copiar Assets de la raíz ni regenerar el mapa o el elenco. AGENTS.md, LEEME.md y CONTINUAR_EN_CODEX.txt describen el punto de partida 04.
+Abrir C:\Users\jeffr\Documents\Codex\2026-12-27\comienza-inmediatamente-el-desarrollo-de-project\outputs\PROJECT_593 en Antigravity. Es la raíz Git con origin privado en https://github.com/J3ffry1/PROJECT_593. En otro equipo usar la raíz del clon. Unity abre la subcarpeta Unity593. No volver a copiar Assets de la raíz ni regenerar el mapa o el elenco. AGENTS.md, LEEME.md y CONTINUAR_EN_CODEX.txt describen el punto de partida 04.
 
 ## Encargo
 Shooter 3D gratuito optimizado para Android, WiFi local de 2 a 8 humanos, sin bots, internet obligatorio, cuentas ni compras. Personajes, ropa, pelo, armas y personalización libres. FPS y TPS, todos contra todos y duelo por equipos, autoguardado local, menú cinematográfico, animación y efectos. Conservar originales, commits locales por avance y siete documentos actualizados.
