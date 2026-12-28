@@ -65,7 +65,7 @@ public partial class Partida593 {
   PlayerPrefs.SetInt("equipos",preferTeams?1:0);PlayerPrefs.SetInt("color"+weapon,finish);
   PlayerPrefs.Save();saveAt=0;
  }
- void OnApplicationPause(bool pause){if(pause&&nick!=null)GuardarPerfil();}
+ void OnApplicationPause(bool pause){if(pause&&nick!=null){GuardarPerfil();if(ajustes)GuardarMira();}}
  void Armar(Avatar593 avatar,Peer p){
   var gun=Arsenal593.Crear(avatar.transform,p.weapon,p.finish);
   gun.localPosition=new Vector3(.085f,1.28f,.385f);

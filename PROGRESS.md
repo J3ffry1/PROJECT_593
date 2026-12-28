@@ -13,3 +13,4 @@
 - Última APK — Unity593/Builds/Android/Project593-20261227-205824.apk. Unity terminó con código 0, pruebas completas del editor y apksigner v2 válido. El código del juego está en el commit 9b39e12.
 - Dos emuladores 36.1 con la APK final. Prueba por IPv4 con reenvío UDP temporal local por aislamiento entre AVD. Sala 2/8, inicio de ambos modos, Azul y Oro, movimiento, FPS/TPS, resultados al salir, portada, arma completa y persistencia entre instalaciones. Sin errores Unity:E ni AndroidRuntime:E al consultar logcat al final. Capturas reales en Pruebas/Android. Cerrados emuladores y enlace. Sin prueba en teléfonos.
 - Repositorio privado J3ffry1/PROJECT_593 creado por solicitud del propietario. Remoto origin y portada README.md configurados. La APK se distribuye como adjunto de versión.
+- 0.2.0 en curso. Sensibilidad horizontal y vertical 50–400 %, inicio 200/160, botones y arrastre. Ajustes de partida sin desconectar.

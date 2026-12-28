@@ -43,6 +43,7 @@ public partial class Partida593:MonoBehaviour {
   closet.Abrir(look);
  }
  void FinVista(){
+  PanelMira(false);
   if(self)Destroy(self.gameObject);
   self=null;pendingShot=fire=false;walk=Vector2.zero;stick=-1;
   cc.enabled=false;cam.transform.position=new Vector3(4,22,-29);cam.transform.LookAt(Vector3.zero);
@@ -55,7 +56,7 @@ public partial class Partida593:MonoBehaviour {
  Camera cam;CharacterController cc;
  Vector2 walk,origin;int stick=-1;
  void Start(){
-  Application.targetFrameRate=60;CargarArsenal();Screen.orientation=ScreenOrientation.LandscapeLeft;
+  Application.targetFrameRate=60;CargarMira();CargarArsenal();Screen.orientation=ScreenOrientation.LandscapeLeft;
   nick=PlayerPrefs.GetString("apodo","Jeffry");ip=PlayerPrefs.GetString("ip","192.168.1.");look=Mathf.Clamp(PlayerPrefs.GetInt("avatar593",PlayerPrefs.GetInt("skin",0)),0,5);
   cam=Camera.main;
   RenderSettings.fog=true;RenderSettings.fogMode=FogMode.Linear;
@@ -199,27 +200,15 @@ public partial class Partida593:MonoBehaviour {
   fire=false;
   Efectos();
   if(me.hp<=0){self.gameObject.SetActive(false);pendingShot=false;return;}
-  if(!Application.isMobilePlatform){
+  if(esperarSoltar&&Input.touchCount==0&&!Input.GetMouseButton(0))esperarSoltar=false;
+  if(ajustes||esperarSoltar){walk=Vector2.zero;pendingShot=false;}
+  else if(!Application.isMobilePlatform){
    Cursor.lockState=CursorLockMode.Locked;
    walk=new Vector2(Input.GetAxisRaw("Horizontal"),Input.GetAxisRaw("Vertical"));
-   yaw+=Input.GetAxis("Mouse X")*2;pitch-=Input.GetAxis("Mouse Y")*2;fire=Input.GetMouseButton(0);
+   Girar(new Vector2(Input.GetAxis("Mouse X"),Input.GetAxis("Mouse Y")),2);fire=Input.GetMouseButton(0);
    if(cc.isGrounded&&Input.GetKeyDown(KeyCode.Space))vy=5;
    if(Input.GetKeyDown(KeyCode.V))CambiarVista();
-  }else{
-   if(Input.touchCount==0){stick=-1;walk=Vector2.zero;}
-   for(int index=0;index<Input.touchCount;index++){var t=Input.GetTouch(index);
-    var v=t.position;
-    if(t.fingerId!=stick&&v.x>Screen.width*.82f&&v.y>=Screen.height*.38f&&v.y<Screen.height*.55f){
-     if(t.phase==TouchPhase.Began&&cc.isGrounded)vy=5;continue;
-    }
-    if(t.phase==TouchPhase.Began&&v.x<Screen.width*.42f){stick=t.fingerId;origin=v;}
-    if(t.fingerId==stick){
-     walk=(v-origin)/(Screen.height*.14f);
-     if(t.phase==TouchPhase.Ended||t.phase==TouchPhase.Canceled){stick=-1;walk=Vector2.zero;}
-    }else if(v.x>Screen.width*.81f&&v.y<Screen.height*.36f)fire=true;
-    else{yaw+=t.deltaPosition.x*170/Screen.width;pitch-=t.deltaPosition.y*170/Screen.width;}
-   }
-  }
+  }else Tactil();
   yaw=Mathf.Repeat(yaw,360);
   pitch=Mathf.Clamp(pitch,-80,80);
   var w=Vector2.ClampMagnitude(walk,1);
@@ -243,6 +232,8 @@ public partial class Partida593:MonoBehaviour {
  }
  void Update(){
   now=Time.unscaledTime;
+  if(ajustes&&Input.GetKeyDown(KeyCode.Escape)){PanelMira(false);return;}
+  if(phase==1&&Input.GetKeyDown(KeyCode.F2))PanelMira(!ajustes);
   if(udp==null){BuscarRespuesta();if(!closet)Portada();return;}
   if(Input.GetKeyDown(KeyCode.Escape)){Close("");return;}
   try{
@@ -253,7 +244,3 @@ public partial class Partida593:MonoBehaviour {
   }catch(SocketException e){Close(e.Message);}
  }
 }
-
-
-
-

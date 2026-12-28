@@ -17,3 +17,4 @@ Avance estimado de 75 % por 12 de 16 hitos con el mismo peso. No mide el tiempo 
 - [ ] Probar 3–8 personas, pérdidas de conexión y reconexión tras superar los 12 s.
 - [ ] Medir FPS, memoria, temperatura y carga en teléfonos de distinta potencia.
 - [ ] Pulir animaciones, manos, cruces de prendas, sonido y legibilidad en más pantallas.
+- [ ] Versión 0.2.0 — verificar sensibilidad, cinco armas adicionales, APK y nueva versión privada.

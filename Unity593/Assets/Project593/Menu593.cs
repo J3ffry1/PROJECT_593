@@ -145,6 +145,7 @@ public partial class Partida593 {
   }else Texto(new Rect(0,242,w,48),"REAPARECIENDO…",24,sol,true,TextAnchor.MiddleCenter);
   if(me.kills>lastKills)killUntil=now+1.3f;lastKills=me.kills;
   if(now<killUntil)Texto(new Rect(0,306,w,30),"+1   BAJA",18,sol,true,TextAnchor.MiddleCenter);
+  if(Application.isMobilePlatform&&Boton(w-341,12,107,46,"AJUSTES")){PanelMira(true);return;}
   if(!Application.isMobilePlatform)return;
   if(Boton(w-225,12,100,46,third?"A FPS":"A TPS"))CambiarVista();
   if(Boton(w-116,12,102,46,"SALIR")){Close("");return;}
@@ -164,6 +165,7 @@ public partial class Partida593 {
   GUI.skin.textField.fontSize=20;
   float scale=Screen.height/540f,w=Screen.width/scale;
   GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
+  if(ajustes){Controles(w);return;}
   if(phase==1&&me!=null){HUD(w,scale);return;}
   Caja(new Rect(0,0,406,540),tinta);
   Caja(new Rect(0,0,6,540),sol);
@@ -174,8 +176,7 @@ public partial class Partida593 {
   Texto(new Rect(w-223,458,220,28),"LA CUADRA   /   "+names[look],16,sol,true);
   Texto(new Rect(w-223,485,216,27),Arsenal593.Nombres[weapon]+"   ·   "+Arsenal593.Acabados[finish],15,Color.white);
   lastKills=0;killUntil=0;
+  if(udp==null&&!arsenal&&Boton(w-198,20,178,48,"SENSIBILIDAD")){PanelMira(true);return;}
   if(udp!=null)Sala();else if(arsenal)Inventario();else Menu();
  }
 }
-
-
