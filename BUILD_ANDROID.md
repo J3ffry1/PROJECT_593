@@ -1,2 +1,9 @@
 # Android
 Unity 6000.7.1f1 con SDK 34/36/37.0, build-tools 36.0.0, NDK r27c y OpenJDK 17.0.21.1 integrados. Entrada Arranque593.Ejecutar. Destino Unity593/Builds/Android. Aún sin APK.
+Desde la raíz en PowerShell, con el proyecto cerrado
+```powershell
+$editor='C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe'
+$project=(Resolve-Path .\Unity593).Path
+Start-Process -FilePath $editor -WindowStyle Hidden -ArgumentList "-batchmode -quit -projectPath `"$project`" -buildTarget Android -executeMethod Arranque593.Ejecutar -logFile `"$project\android.log`"" -Wait
+```
+API 26 a 36, IL2CPP ARM64, ec.j3ffry.project593, horizontal, Input Manager clásico. Git ignora Builds y cachés.
