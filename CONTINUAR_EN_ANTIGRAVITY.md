@@ -7,3 +7,4 @@ Cambios implementados en Unity593/Assets, detallados en ARCHITECTURE.md. Compila
 Último paso — añadida batería de pruebas antes de BuildPlayer. Pendiente comprobar sus resultados y el empaquetado Gradle.
 Último cambio — salida y corrección de posición, nueva prueba de compilación C# correcta. Falta verificar Android.
 APK base del avance 04 compilada, detalles en BUILD_ANDROID.md. Nueva ejecución por unidad temporal P: en curso. Validar PRUEBA 593 y el arranque Android.
+Las pruebas previas del segundo lote pasaron (ver PROGRESS.md). ADB instaló la APK base en emulator-5580. Repetir la prueba tras la compilación nueva.

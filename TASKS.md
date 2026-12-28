@@ -7,3 +7,4 @@
 - [x] Implementar equipos, estado compacto, búsqueda, selector gratuito de tres armas y cinco acabados, vista previa, apuntado, sonido y destellos.
 - [ ] Ejecutar pruebas de juego y recompilar los cambios.
 
+- [x] Pasar pruebas automáticas del editor.

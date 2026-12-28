@@ -6,3 +6,4 @@
 - Pruebas593.cs y su integración en Arranque593 compilan sin avisos con las referencias reales de Unity. Aún no se han ejecutado.
 - Corregidos el aviso de salida de sala y el reajuste de posición tras pérdida de paquetes. Se muestra el ganador y se confirma cada baja. Roslyn devolvió 0 de nuevo.
 - Primera APK generada correctamente por Arranque593.Ejecutar. 35 226 255 bytes. aapt confirmó ec.j3ffry.project593, ARM64, min 26, target 36 y permiso INTERNET. Incluye el juego base, sin los cambios posteriores. Segundo batch desde P:/Unity593.
+- Segundo batch android-20261227-204056.log desde P:/Unity593. Las tres suites PRUEBA 593 OK pasaron, incluidos ocho puntos de aparición, 8 sockets UDP más rechazo del noveno, reparto 4v4, daño, cadencia, fuego amigo, bajas, espera de 3 s, revancha, materiales y 180 selecciones de vestuario.

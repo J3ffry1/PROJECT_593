@@ -11,3 +11,4 @@ Preferir .\Compilar.ps1 desde la raíz para evitar rutas largas. Registra Unity5
 Arranque593.Ejecutar valida recursos y escena, ejecuta Partida593.VerificarLAN y compila si supera sus aserciones. Buscar PRUEBA 593 OK en el registro.
 Primera APK base conservada en Unity593/Builds/Android/Project593-20261227-202935.apk. No compatible en red con la segunda versión.
 
+El segundo lote confirmó el acceso corto P:/Unity593. Tres comprobaciones PRUEBA 593 OK en android-20261227-204056.log.
