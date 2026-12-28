@@ -68,12 +68,13 @@ public partial class Partida593:MonoBehaviour {
   cc=new GameObject("Local").AddComponent<CharacterController>();
   cc.gameObject.layer=2;cc.height=1.78f;cc.center=Vector3.up*.89f;cc.radius=.31f;cc.stepOffset=.29f;cc.enabled=false;
   try{local=string.Join(" / ",System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces().Where(n=>n.OperationalStatus==System.Net.NetworkInformation.OperationalStatus.Up).SelectMany(n=>n.GetIPProperties().UnicastAddresses).Select(u=>u.Address).Where(a=>a.AddressFamily==AddressFamily.InterNetwork && !IPAddress.IsLoopback(a)));}
-  catch{local="Consulta tu IP en Ajustes WiFi";}
+  catch{local="";}
+  if(string.IsNullOrEmpty(local))local="Consulta tu IP en Ajustes WiFi";
  }
  int RopaLocal(){return PlayerPrefs.GetInt("outfit593_"+look,look*9331);}
  void Open(bool create){
   nick=Limpiar(nick);
-  if(nick.Trim().Length==0)nick=names[look];
+  if(nick.Length==0)nick=names[look];
   if(!create && (!IPAddress.TryParse(ip,out var a)||a.AddressFamily!=AddressFamily.InterNetwork)){info="Revisa la IPv4";return;}
   GuardarPerfil();CerrarBusqueda();
   try{
@@ -84,6 +85,7 @@ public partial class Partida593:MonoBehaviour {
   }catch(Exception e){Close(e.Message);}
  }
  void Close(string s){
+  if(udp!=null&&host!=null)try{var bye=Encoding.ASCII.GetBytes("593-2");udp.Send(bye,bye.Length,host);}catch(SocketException){}
   FinVista();blue=gold=0;fx.Clear();ResetFPS();
   udp?.Close();udp=null;me=null;peers.Clear();ends.Clear();list=Array.Empty<Peer>();phase=received=seq=0;epoch=-1;info=s;
   foreach(var b in bodies.Values)Destroy(b);bodies.Clear();
@@ -146,6 +148,8 @@ public partial class Partida593:MonoBehaviour {
       }
       continue;
      }
+     if(json=="593-2"){peers.Remove(src.ToString());ends.Remove(src.ToString());continue;}
+     if(json[0]!='{'||json[json.Length-1]!='}')continue;
      var m=JsonUtility.FromJson<Msg>(json);
      if(m==null||m.outfit<0||m.outfit>=46656||m.outfit/7776!=m.look||m.tag!="593v2"||!Arsenal593.Valido(m.weapon,m.finish)||string.IsNullOrEmpty(m.nick)||m.nick.Length>12||m.look<0||m.look>=6)continue;
      var key=src.ToString();
@@ -175,7 +179,7 @@ public partial class Partida593:MonoBehaviour {
   }
   if(phase!=1){if(cc.enabled){FinVista();fx.Clear();ResetFPS();}return;}
   if(!self){cam.fieldOfView=64;self=Avatar593.Crear(me.look,me.pos);self.Aplicar(me.outfit);Armar(self,me);self.gameObject.SetActive(false);}
-  if(epoch!=me.epoch){
+  if(epoch!=me.epoch||(host!=null&&cc.enabled&&(cc.transform.position-me.pos).sqrMagnitude>16)){
    epoch=me.epoch;cc.enabled=false;cc.transform.position=me.pos;cc.enabled=true;yaw=me.yaw;pitch=vy=0;
   }
   foreach(var p in list)if(p.id!=me.id){
@@ -204,7 +208,7 @@ public partial class Partida593:MonoBehaviour {
    if(Input.touchCount==0){stick=-1;walk=Vector2.zero;}
    for(int index=0;index<Input.touchCount;index++){var t=Input.GetTouch(index);
     var v=t.position;
-    if(v.x>Screen.width*.82f&&v.y>=Screen.height*.38f&&v.y<Screen.height*.55f){
+    if(t.fingerId!=stick&&v.x>Screen.width*.82f&&v.y>=Screen.height*.38f&&v.y<Screen.height*.55f){
      if(t.phase==TouchPhase.Began&&cc.isGrounded)vy=5;continue;
     }
     if(t.phase==TouchPhase.Began&&v.x<Screen.width*.42f){stick=t.fingerId;origin=v;}
@@ -215,6 +219,7 @@ public partial class Partida593:MonoBehaviour {
     else{yaw+=t.deltaPosition.x*170/Screen.width;pitch-=t.deltaPosition.y*170/Screen.width;}
    }
   }
+  yaw=Mathf.Repeat(yaw,360);
   pitch=Mathf.Clamp(pitch,-80,80);
   var w=Vector2.ClampMagnitude(walk,1);
   if(cc.transform.position.y< -2f){pendingShot=false;return;}
@@ -247,5 +252,6 @@ public partial class Partida593:MonoBehaviour {
   }catch(SocketException e){Close(e.Message);}
  }
 }
+
 
 

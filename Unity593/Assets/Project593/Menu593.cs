@@ -4,6 +4,8 @@ using System.Linq;
 public partial class Partida593 {
  Avatar593 modelo;
  bool arsenal;
+ int lastKills;
+ float killUntil;
  readonly Color tinta=new Color(.025f,.046f,.078f,.965f), panel=new Color(.095f,.14f,.19f), sol=new Color(1,.72f,.13f), suave=new Color(.68f,.78f,.84f);
  GUIStyle texto;
  void OcultarModelo(){
@@ -82,7 +84,12 @@ public partial class Partida593 {
  string Marcador()=>teams?"AZUL  "+blue+"    /    ORO  "+gold:"TODOS CONTRA TODOS";
  void Sala(){
   Texto(new Rect(30,78,344,30),phase==2?"RESULTADOS   /   "+Marcador():Modo(teams)+"    "+list.Length+"/8",15,sol,true);
-  Texto(new Rect(30,108,344,50),host==null?"IP   "+local:(me==null?"Conectando a ":"Sala   ")+ip,15,suave);
+  string detalle=host==null?"IP   "+local:(me==null?"Conectando a ":"Sala   ")+ip;
+  if(phase==2&&list.Length>0){
+   if(teams)detalle=blue==gold?"Empate":blue>gold?"Victoria del equipo azul":"Victoria del equipo oro";
+   else detalle=list.Length>1&&list[0].kills==list[1].kills?"Empate":"Ganador   /   "+list[0].nick;
+  }
+  Texto(new Rect(30,108,344,50),detalle,16,suave);
   for(int i=0;i<list.Length;i++){
    var p=list[i];int y=164+30*i;
    if(i%2==0)Caja(new Rect(30,y,344,30),panel);
@@ -116,6 +123,8 @@ public partial class Partida593 {
     Caja(new Rect(w*.5f-1,270+i*(gap+4)-4,2,8),Color.white);
    }
   }else Texto(new Rect(0,242,w,48),"REAPARECIENDO…",24,sol,true,TextAnchor.MiddleCenter);
+  if(me.kills>lastKills)killUntil=now+1.3f;lastKills=me.kills;
+  if(now<killUntil)Texto(new Rect(0,306,w,30),"+1   BAJA",18,sol,true,TextAnchor.MiddleCenter);
   if(!Application.isMobilePlatform)return;
   if(Boton(w-225,12,100,46,third?"A FPS":"A TPS"))CambiarVista();
   if(Boton(w-116,12,102,46,"SALIR")){Close("");return;}
@@ -144,6 +153,8 @@ public partial class Partida593 {
   Caja(new Rect(w-241,453,241,66),tinta);
   Texto(new Rect(w-223,458,220,28),"LA CUADRA   /   "+names[look],16,sol,true);
   Texto(new Rect(w-223,485,216,27),Arsenal593.Nombres[weapon]+"   ·   "+Arsenal593.Acabados[finish],15,Color.white);
+  lastKills=0;killUntil=0;
   if(udp!=null)Sala();else if(arsenal)Inventario();else Menu();
  }
 }
+

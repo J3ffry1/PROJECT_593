@@ -5,3 +5,4 @@ Hub 4.0.4, Unity 6000.7.1f1, Git 2.49, Blender 5.3 instalado, VS Code 1.151.1. v
 La escena ya está creada y pasó Verificar. No recopiar Assets. Primer intento Android en curso. Para repetir usar Compilar.ps1. Próximo hito — integrar equipos y arsenal, validar en emulador.
 Cambios implementados en Unity593/Assets, detallados en ARCHITECTURE.md. Compilación C# previa correcta. Siguiente tarea — validar la nueva versión en batch y dispositivos. El primer batch comenzó antes de los cambios.
 Último paso — añadida batería de pruebas antes de BuildPlayer. Pendiente comprobar sus resultados y el empaquetado Gradle.
+Último cambio — salida y corrección de posición, nueva prueba de compilación C# correcta. Falta verificar Android.
