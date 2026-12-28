@@ -5,3 +5,4 @@
 - Compilación previa C# con Roslyn del editor correcta para los cambios de red, menú, animación y arsenal. Reemplazada la llamada obsoleta FindFirstObjectByType. Primera APK en proceso aún basada en el avance 04.
 - Pruebas593.cs y su integración en Arranque593 compilan sin avisos con las referencias reales de Unity. Aún no se han ejecutado.
 - Corregidos el aviso de salida de sala y el reajuste de posición tras pérdida de paquetes. Se muestra el ganador y se confirma cada baja. Roslyn devolvió 0 de nuevo.
+- Primera APK generada correctamente por Arranque593.Ejecutar. 35 226 255 bytes. aapt confirmó ec.j3ffry.project593, ARM64, min 26, target 36 y permiso INTERNET. Incluye el juego base, sin los cambios posteriores. Segundo batch desde P:/Unity593.
