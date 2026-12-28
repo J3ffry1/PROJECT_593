@@ -14,3 +14,8 @@ Shooter 3D gratuito optimizado para Android, WiFi local de 2 a 8 humanos, sin bo
 - La APK base Project593-20261227-202935.apk abrió en el emulador 36.1 tras reintentar. Verificados menú, mapa, vestidor y sala en espera con IP. Es incompatible con red v2.
 
 
+## Punto de reanudación
+- Última tarea completada — corregir encuadre y agarre, recompilar y probar la versión de 9b39e12 en dos emuladores. APK final Unity593/Builds/Android/Project593-20261227-205824.apk. Firma v2 válida, 44 846 295 bytes. Registro Unity593/android-20261227-205803.log con las tres suites correctas. Ver BUILD_ANDROID.md.
+- Android Emulator 36.3.10.0, imagen Android 36.1 x86_64 con traducción ARM64. Se probaron el guardado tras actualizar, menú, arsenal, unión por IPv4, lanzamiento de los dos modos, equipos, movimiento, cámaras y resultados al salir. Evidencia en Pruebas/Android. Dos AVD con igual IP requirieron un reenvío UDP temporal externo al juego. Se cerraron los AVD y el enlace. Sin prueba de dos personas en WiFi física. Ver incidencias de arranque y búsqueda en ERRORS.md.
+- Siguiente tarea — validar esta APK en dos teléfonos ARM64 sin internet, con dos humanos. Probar Buscar e IP manual, intercambio de ropa y armas, bajas y reaparición de 3 s, resultados y revancha. Después probar hasta ocho, desconexión, rendimiento y animación. Ver TASKS.md (12/16 hitos). No declarar resultados físicos a partir de los AVD.
+- Continuar desde git status y git log. Usar .\Compilar.ps1 si cambia el código. Conservar los archivos previos. Hacer commits locales sin publicar.
