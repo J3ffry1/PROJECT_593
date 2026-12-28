@@ -4,3 +4,4 @@ Objetivo Android 2–8 humanos por WiFi sin internet, bots, cuentas ni pagos. Pe
 Hub 4.0.4, Unity 6000.7.1f1, Git 2.49, Blender 5.3 instalado, VS Code 1.151.1. vswhere solo listó SSMS. Herramientas Android en BUILD_ANDROID.md. Se copiaron ambas carpetas de Assets y se configuraron Unity593/Packages y ProjectSettings. Licencia validada, primer batch en curso. Ver registros en ../../work/run*.log desde esta raíz.
 La escena ya está creada y pasó Verificar. No recopiar Assets. Primer intento Android en curso. Para repetir usar Compilar.ps1. Próximo hito — integrar equipos y arsenal, validar en emulador.
 Cambios implementados en Unity593/Assets, detallados en ARCHITECTURE.md. Compilación C# previa correcta. Siguiente tarea — validar la nueva versión en batch y dispositivos. El primer batch comenzó antes de los cambios.
+Último paso — añadida batería de pruebas antes de BuildPlayer. Pendiente comprobar sus resultados y el empaquetado Gradle.

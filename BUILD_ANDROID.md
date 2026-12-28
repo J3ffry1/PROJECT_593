@@ -8,3 +8,4 @@ Start-Process -FilePath $editor -WindowStyle Hidden -ArgumentList "-batchmode -q
 ```
 API 26 a 36, IL2CPP ARM64, ec.j3ffry.project593, horizontal, Input Manager clásico. Git ignora Builds y cachés.
 Preferir .\Compilar.ps1 desde la raíz para evitar rutas largas. Registra Unity593/android-*.log y espera al editor.
+Arranque593.Ejecutar valida recursos y escena, ejecuta Partida593.VerificarLAN y compila si supera sus aserciones. Buscar PRUEBA 593 OK en el registro.

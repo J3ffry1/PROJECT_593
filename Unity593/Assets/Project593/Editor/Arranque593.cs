@@ -24,6 +24,8 @@ public static class Arranque593
         if (!activa.IsValid() || activa.isDirty || string.IsNullOrEmpty(activa.path))
             throw new InvalidOperationException("No se pudo preparar una escena guardada.");
         Debug.Log("PROJECT 593 escena " + activa.path);
+        Partida593.VerificarLAN();
         Compilar593.Android();
     }
 }
+
